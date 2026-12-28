@@ -19,7 +19,7 @@
   <meta name="color-scheme" content="dark">
   <link rel="preload" href="/assets/fonts/poppins-300-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=11">
+  <link rel="stylesheet" href="/assets/css/style.css?v=12">
   <link rel="preload" as="image" href="/assets/img/hero-echipa.jpg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Reverb Music Academy", "alternateName": "Reverb Academy", "url": "https://reverbacademy.ro", "logo": "https://reverbacademy.ro/assets/img/logo.png", "image": "https://reverbacademy.ro/assets/img/hero-echipa.jpg", "telephone": "+40 742 854 994", "email": "reverbmusicacademy@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Str. Mușețelului nr. 16", "addressLocality": "Alba Iulia", "addressCountry": "RO"}, "sameAs": ["https://www.instagram.com/reverb.academy/", "https://www.facebook.com/profile.php?id=100063526120619"]}</script>
 </head>
@@ -61,14 +61,26 @@
   </div>
 </section>
 
-<div class="instruments-strip">
-  <ul class="wrap">
-    <li>Canto</li>
-    <li>Chitară</li>
-    <li>Pian</li>
-    <li>Tobe</li>
+<nav class="instruments" aria-label="Instrumente">
+  <ul class="wrap instruments__grid">
+    <li><a class="instrument" href="/cursuri/#canto">
+      <span class="instrument__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span>
+      <span class="instrument__text"><span class="instrument__name">Canto</span><span class="instrument__meta">Tehnică vocală și respirație</span></span>
+    </a></li>
+    <li><a class="instrument" href="/cursuri/#chitara">
+      <span class="instrument__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><path d="m6 16 2 2"/><path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z"/><circle cx="11.5" cy="12.5" r=".5" fill="currentColor"/></svg></span>
+      <span class="instrument__text"><span class="instrument__name">Chitară</span><span class="instrument__meta">Clasică, acustică sau electrică</span></span>
+    </a></li>
+    <li><a class="instrument" href="/cursuri/#pian">
+      <span class="instrument__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 8c-1.4 0-2.6-.8-3.2-2A6.87 6.87 0 0 0 2 9v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8.5C22 9.6 20.4 8 18.5 8"/><path d="M2 14h20"/><path d="M6 14v4"/><path d="M10 14v4"/><path d="M14 14v4"/><path d="M18 14v4"/></svg></span>
+      <span class="instrument__text"><span class="instrument__name">Pian</span><span class="instrument__meta">De la primele clape la partituri</span></span>
+    </a></li>
+    <li><a class="instrument" href="/cursuri/#tobe">
+      <span class="instrument__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8"/><path d="m22 2-8 8"/><ellipse cx="12" cy="9" rx="10" ry="5"/><path d="M7 13.4v7.9"/><path d="M12 14v8"/><path d="M17 13.4v7.9"/><path d="M2 9v8a10 5 0 0 0 20 0V9"/></svg></span>
+      <span class="instrument__text"><span class="instrument__name">Tobe</span><span class="instrument__meta">Ritm, coordonare, improvizație</span></span>
+    </a></li>
   </ul>
-</div>
+</nav>
 
 <section class="section" aria-labelledby="despre-titlu">
   <div class="wrap split">
@@ -292,6 +304,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=11" defer></script>
+<script src="/assets/js/main.js?v=12" defer></script>
 </body>
 </html>

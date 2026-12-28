@@ -236,23 +236,37 @@ p:last-child { margin-bottom: 0; }
   .split__media { margin: 0 0 3rem 12%; }
 }
 
-/* Banda cu instrumente */
-.instruments-strip { border-block: 1px solid var(--line); background: var(--bg); }
-.instruments-strip ul {
-  list-style: none; margin: 0 auto; padding: 0;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+/* Instrumentele de sub hero: 4 casete statice */
+.instruments { border-block: 1px solid var(--line); background: var(--bg); }
+.instruments__grid { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.instruments__grid li { border-left: 1px solid var(--line); }
+.instruments__grid li:last-child { border-right: 1px solid var(--line); }
+.instrument {
+  display: flex; align-items: center; gap: 1rem; height: 100%;
+  padding: 1.7rem clamp(1rem, 2vw, 1.6rem); text-decoration: none;
+  transition: background-color .25s ease;
 }
-.instruments-strip li {
-  padding: 1.6rem 1rem; text-align: center;
-  font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 500; letter-spacing: .01em;
+.instrument:hover { background: var(--surface-2); }
+.instrument__icon {
+  flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,107,74,.12); color: var(--accent); transition: background-color .25s ease, color .25s ease;
 }
-.instruments-strip li + li { border-left: 1px solid var(--line); }
-@media (max-width: 560px) {
-  .instruments-strip ul { grid-template-columns: repeat(2, 1fr); }
-  .instruments-strip li:nth-child(3) { border-left: 0; }
-  .instruments-strip li:nth-child(n+3) { border-top: 1px solid var(--line); }
+.instrument__icon svg { width: 22px; height: 22px; }
+.instrument:hover .instrument__icon { background: var(--accent); color: var(--accent-ink); }
+.instrument__text { display: grid; gap: .15rem; min-width: 0; }
+.instrument__name { font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
+.instrument__meta { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+@media (max-width: 1000px) {
+  .instruments__grid { grid-template-columns: repeat(2, 1fr); }
+  .instruments__grid li:nth-child(2) { border-right: 1px solid var(--line); }
+  .instruments__grid li:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
-
+@media (max-width: 520px) {
+  .instruments__grid { width: 100%; }
+  .instruments__grid li { border-left: 0; border-right: 0 !important; }
+  .instruments__grid li:nth-child(even) { border-left: 1px solid var(--line); }
+  .instrument { flex-direction: column; align-items: flex-start; gap: .8rem; padding: 1.3rem 1.25rem; }
+}
 
 /* Carduri cursuri */
 .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
