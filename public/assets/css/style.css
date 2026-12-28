@@ -247,7 +247,6 @@ p:last-child { margin-bottom: 0; }
   font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 500; letter-spacing: .01em;
 }
 .instruments-strip li + li { border-left: 1px solid var(--line); }
-.instruments-strip li span { display: block; font-size: .72rem; font-weight: 400; letter-spacing: .2em; color: var(--accent); margin-bottom: .2rem; }
 @media (max-width: 560px) {
   .instruments-strip ul { grid-template-columns: repeat(2, 1fr); }
   .instruments-strip li:nth-child(3) { border-left: 0; }
