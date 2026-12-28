@@ -236,24 +236,29 @@ p:last-child { margin-bottom: 0; }
   .split__media { margin: 0 0 3rem 12%; }
 }
 
-/* Instrumentele de sub hero: nume mari, statice, pe toată lățimea */
-.instruments { border-block: 1px solid var(--line); background: var(--bg); padding: clamp(1.4rem, 3vw, 2.4rem) 0; overflow: hidden; }
-.instruments__row {
-  list-style: none; margin: 0; padding: 0 clamp(1rem, 4vw, 4rem);
-  display: flex; align-items: center; justify-content: space-between; gap: clamp(.6rem, 2vw, 2rem);
+/* Cardul cu informații de bază, peste marginea de jos a hero-ului */
+.hero--center { padding-bottom: calc(clamp(2.5rem, 5vw, 4rem) + 3rem); }
+.facts { position: relative; z-index: 2; margin-top: -3.25rem; }
+.facts__card {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.8);
 }
-.instrument {
-  display: block; text-decoration: none; white-space: nowrap;
-  font-size: clamp(1.35rem, 5.6vw, 5.2rem); font-weight: 600; line-height: 1; letter-spacing: -0.025em;
-  color: var(--text); transition: color .25s ease, -webkit-text-stroke-color .25s ease;
+.facts__card li { padding: 1.5rem clamp(1.1rem, 2vw, 1.8rem); display: grid; gap: .35rem; align-content: start; }
+.facts__card li + li { border-left: 1px solid var(--line); }
+.facts__card small { font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.facts__card a, .facts__card span { font-weight: 500; font-size: 1rem; line-height: 1.35; text-decoration: none; color: var(--text); }
+.facts__card a { transition: color .2s ease; }
+.facts__card a:hover { color: var(--accent); }
+@media (max-width: 900px) {
+  .facts__card { grid-template-columns: repeat(2, 1fr); }
+  .facts__card li:nth-child(3) { border-left: 0; }
+  .facts__card li:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
-.instrument--outline { color: transparent; -webkit-text-stroke: 1.5px rgba(246,240,235,.6); }
-.instrument:hover { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
-.instruments__dot { flex: none; width: clamp(6px, .8vw, 12px); height: clamp(6px, .8vw, 12px); border-radius: 50%; background: var(--accent); }
-@media (max-width: 520px) {
-  .instruments__row { padding: 0 1.25rem; gap: .5rem; }
-  .instrument { font-size: 5.1vw; }
-  .instrument--outline { -webkit-text-stroke-width: 1px; }
+@media (max-width: 420px) {
+  .facts__card li { padding: 1.1rem 1rem; }
+  .facts__card a, .facts__card span { font-size: .92rem; }
 }
 
 /* Carduri cursuri */
@@ -584,7 +589,6 @@ p { text-wrap: pretty; }
   background:
     linear-gradient(0deg, rgba(14,12,11,1) 0%, rgba(14,12,11,.9) 30%, rgba(14,12,11,.4) 60%, rgba(14,12,11,.2) 100%);
 }
-.hero--center { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .hero--center h1, .hero--center .hero__lead { text-shadow: 0 2px 24px rgba(0,0,0,.45); }
 
 /* =========================================================
