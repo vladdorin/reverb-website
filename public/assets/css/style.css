@@ -534,3 +534,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
 .aside-contact a { display: flex; align-items: center; gap: .8rem; text-decoration: none; word-break: break-word; }
 .aside-contact a:hover span { text-decoration: underline; }
 .aside-contact svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
+
+/* Fără cuvinte rămase singure pe ultimul rând */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
