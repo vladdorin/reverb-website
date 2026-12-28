@@ -9,3 +9,9 @@
 # Pozele, CSS-ul și JS-ul se țin în cache o săptămână
 /assets/*
   Cache-Control: public, max-age=604800
+
+# Adresa de test (*.pages.dev) nu apare în Google, ca să nu concureze cu reverbacademy.ro
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

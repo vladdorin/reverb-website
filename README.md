@@ -99,7 +99,14 @@ Prima dată (o singură dată):
 
 După asta, la fiecare push pe `main` site-ul se publică automat în ~1 minut.
 
-Alternativ, din terminal, fără GitHub: `npx wrangler pages deploy public --project-name reverb-website`.
+**Cum e configurat acum:** proiectul `reverb-website` a fost creat din terminal (Direct Upload), nu legat de GitHub. Se publică cu:
+
+```bash
+export PATH=$HOME/tools/node/bin:$PATH
+~/tools/wrangler/node_modules/.bin/wrangler pages deploy --branch main
+```
+
+Adresa de test: https://reverb-website-6a8.pages.dev (are `noindex`, nu apare în Google). GitHub rămâne copia de siguranță a codului.
 
 ## Mutarea domeniului reverbacademy.ro de pe Bluehost
 
@@ -109,7 +116,7 @@ Fă pașii abia după ce ai verificat site-ul pe `*.pages.dev`.
 2. Cloudflare → **Add a domain** → `reverbacademy.ro` (planul Free). Cloudflare preia automat înregistrările DNS existente; verifică-le (mai ales MX, dacă există emailuri pe domeniu).
 3. În Bluehost → **Domains** → schimbă **nameserverele** cu cele două primite de la Cloudflare. Propagarea durează de la câteva minute la câteva ore.
 4. Cloudflare → proiectul Pages → **Custom domains** → adaugă `reverbacademy.ro` și `www.reverbacademy.ro`.
-5. Verifică că site-ul nou merge pe domeniu, apoi poți renunța la hostingul Bluehost. **Păstrează însă înregistrarea domeniului** (sau transfer-o la Cloudflare Registrar), altfel domeniul expiră.
+5. Verifică că site-ul nou merge pe domeniu, apoi poți renunța la hostingul Bluehost. **Păstrează însă înregistrarea domeniului** la Bluehost (registrar 1API, se reînnoiește anual), altfel domeniul expiră. Cloudflare Registrar nu acceptă domenii .ro.
 
 ## Statistici (opțional)
 
