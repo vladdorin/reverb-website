@@ -698,7 +698,7 @@ body::after {
 .faq-intro .section-title { margin-bottom: 1.2rem; }
 .faq-intro a { color: var(--text); }
 .faq { border-top: 1px solid var(--line); }
-.faq__item { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.faq__item { border-bottom: 1px solid var(--line); }
 .faq__item summary {
   list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
   padding: 1.5rem 0; font-size: clamp(1.05rem, 1.6vw, 1.2rem); font-weight: 500; transition: color .2s ease;
@@ -711,8 +711,8 @@ body::after {
 .faq__item[open] .faq__icon { transform: rotate(180deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .faq__item[open] .faq__icon::after { opacity: 0; }
 .faq__answer p { color: var(--muted); padding: 0 3.5rem 1.6rem 0; margin: 0; }
-.faq__item::details-content { block-size: 0; overflow: hidden; transition: block-size .4s cubic-bezier(.2,.7,.2,1), content-visibility .4s allow-discrete; }
-.faq__item[open]::details-content { block-size: auto; }
+.faq__item[open] .faq__answer { animation: faq-in .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-8px); } }
 @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } .faq-intro { position: static; } .faq__answer p { padding-right: 0; } }
 
 /* Pagini de text (confidențialitate) */
@@ -732,3 +732,4 @@ mark.todo { background: rgba(255,107,74,.18); color: #ffb39f; padding: .1em .35e
   .eq i, .hero__bg img, .intro { animation: none !important; }
   .split__media.reveal img, .teacher.reveal .teacher__img { clip-path: none; }
 }
+.faq-more { margin-top: 1.6rem; }
