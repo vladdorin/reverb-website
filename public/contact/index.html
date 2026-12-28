@@ -16,18 +16,19 @@
   <meta property="og:image" content="https://reverbacademy.ro/assets/img/hero-echipa.jpg">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="/assets/fonts/poppins-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#continut">Sari la conținut</a>
 
 <header class="site-header">
+  <div class="scroll-progress" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Reverb Music Academy, pagina principală">
-      <img src="/assets/img/logo.png" alt="Reverb Music Academy" width="600" height="586">
+      <img src="/assets/img/logo-alb.png" alt="Reverb Music Academy" width="600" height="586">
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="meniu" aria-label="Deschide meniul"><span></span></button>
     <nav class="nav" id="meniu" aria-label="Meniu principal">
@@ -103,7 +104,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="/assets/img/logo.png" alt="Reverb Music Academy" width="600" height="586" loading="lazy">
+        <img src="/assets/img/logo-alb.png" alt="Reverb Music Academy" width="600" height="586" loading="lazy">
         <p>Cursuri de canto, chitară, pian și tobe pentru copii, adolescenți și adulți, în Alba Iulia.</p>
       </div>
       <div>
@@ -133,10 +134,10 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Reverb Academy. Toate drepturile rezervate.</span>
-      <a href="/inscriere/">Formular de înscriere</a>
+      <span class="footer-links"><a href="/inscriere/">Formular de înscriere</a><a href="/confidentialitate/">Confidențialitate</a></span>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=6" defer></script>
+<script src="/assets/js/main.js?v=7" defer></script>
 </body>
 </html>

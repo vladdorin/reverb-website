@@ -1,14 +1,24 @@
-// Reverb Music Academy - meniu mobil, header la scroll, animații, galerie foto
+// Reverb Music Academy - meniu mobil, header la scroll, animații, galerii foto
 (function () {
   document.documentElement.classList.remove('no-js');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Header: devine opac după ce derulezi puțin
+  // ---------- Header: opac după puțin scroll, se ascunde la coborâre și reapare la urcare ----------
   const header = document.querySelector('.site-header');
-  const onScroll = () => header && header.classList.toggle('is-solid', window.scrollY > 40);
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    if (!header) return;
+    const y = window.scrollY;
+    header.classList.toggle('is-solid', y > 40);
+    if (Math.abs(y - lastY) > 6) {
+      header.classList.toggle('is-hidden', y > lastY && y > 400);
+      lastY = y;
+    }
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Meniu mobil
+  // ---------- Meniu mobil ----------
   const toggle = document.querySelector('.nav-toggle');
   if (toggle && header) {
     const setOpen = (open) => {
@@ -21,14 +31,22 @@
     header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   }
 
-  // Elementele apar treptat când intră în ecran
+  // ---------- Elementele apar pe rând când intră în ecran ----------
   const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  reveals.forEach((el) => {
+    const siblings = Array.from(el.parentElement.children).filter((s) => s.classList.contains('reveal'));
+    const i = siblings.indexOf(el);
+    if (i > 0) el.style.transitionDelay = Math.min(i * 90, 450) + 'ms';
+  });
+  if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
+          const el = entry.target;
+          el.classList.add('is-visible');
+          io.unobserve(el);
+          // după apariție, efectele de hover nu mai trebuie să aștepte
+          setTimeout(() => { el.style.transitionDelay = ''; }, 1600);
         }
       });
     }, { rootMargin: '0px 0px -8% 0px' });
@@ -37,11 +55,72 @@
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
+  // ---------- Lumina care urmărește mouse-ul pe carduri ----------
+  document.querySelectorAll('[data-spotlight]').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', e.clientX - r.left + 'px');
+      card.style.setProperty('--my', e.clientY - r.top + 'px');
+    });
+  });
+
   // Anul curent în footer
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  // Galerie cu lightbox
-  const links = Array.from(document.querySelectorAll('.gallery a'));
+  // ---------- Galeria orizontală: săgeți, tragere cu mouse-ul, bara de progres ----------
+  document.querySelectorAll('[data-strip]').forEach((strip) => {
+    const track = strip.querySelector('.strip__track');
+    const section = strip.closest('section');
+    const prev = section.querySelector('[data-strip-prev]');
+    const next = section.querySelector('[data-strip-next]');
+    const bar = section.querySelector('.strip__progress span');
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const p = max > 0 ? track.scrollLeft / max : 1;
+      const visible = track.clientWidth / track.scrollWidth;
+      if (bar) bar.style.transform = `scaleX(${Math.min(1, visible + p * (1 - visible))})`;
+      if (prev) prev.disabled = track.scrollLeft < 8;
+      if (next) next.disabled = track.scrollLeft > max - 8;
+    };
+    const page = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: reduceMotion ? 'auto' : 'smooth' });
+    prev && prev.addEventListener('click', () => page(-1));
+    next && next.addEventListener('click', () => page(1));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    // Tragere cu mouse-ul (pe telefon merge oricum cu degetul)
+    let down = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        track.classList.remove('is-dragging');
+        // după tragere, aliniem la cea mai apropiată poză
+        const items = Array.from(track.children);
+        const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+        const target = items.reduce((best, it) =>
+          Math.abs(it.offsetLeft - pad - track.scrollLeft) < Math.abs(best.offsetLeft - pad - track.scrollLeft) ? it : best, items[0]);
+        track.scrollTo({ left: target.offsetLeft - pad, behavior: 'smooth' });
+      }
+    });
+    // un click la finalul unei trageri nu deschide poza
+    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
+
+  // ---------- Lightbox pentru galerii ----------
+  const links = Array.from(document.querySelectorAll('.gallery a, .strip__item'));
   if (!links.length) return;
 
   const box = document.createElement('div');
@@ -94,12 +173,12 @@
   });
 
   // Swipe pe telefon
-  let startX = null;
-  box.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  let touchX = null;
+  box.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', (e) => {
-    if (startX === null) return;
-    const dx = e.changedTouches[0].clientX - startX;
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
-    startX = null;
+    touchX = null;
   });
 })();

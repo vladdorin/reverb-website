@@ -18,13 +18,15 @@ public/                      ← tot ce se publică (Cloudflare servește folder
 ├── cursuri/index.html       ← Cursuri, abonamente (prețuri), profesori
 ├── contact/index.html       ← Contact + hartă
 ├── inscriere/index.html     ← Formularul de înscriere (+ multumim/ pentru trimiterea fără JavaScript)
+├── confidentialitate/       ← Politica de confidențialitate (are câmpuri marcate de completat)
 ├── 404.html                 ← Pagina „nu a fost găsită”
 ├── _redirects               ← Adresele vechi WordPress (/about, /portfolio) → paginile noi
 ├── _headers                 ← Antete de securitate + cache
 ├── robots.txt, sitemap.xml
 ├── favicon.png, apple-touch-icon.png
 └── assets/
-    ├── css/style.css        ← Toate stilurile (culorile sunt în :root, sus de tot)
+    ├── css/style.css        ← Toate stilurile + fonturile Poppins (culorile sunt în :root)
+    ├── fonts/               ← Poppins, găzduit local (nu se mai încarcă de la Google)
     ├── js/main.js           ← Meniul de pe telefon, animații, galeria foto
     ├── js/inscriere.js      ← Validarea și trimiterea formularului de înscriere
     └── img/                 ← Poze (galerie/, galerie/mic/ = miniaturi, profesori/)
@@ -38,6 +40,7 @@ Header-ul, footer-ul și secțiunea „Contactează-ne” se repetă în fiecare
 ## Modificări frecvente
 
 - **Prețuri / abonamente:** blocul `id="abonamente"` din `index.html` și `cursuri/index.html`, plus opțiunile din `inscriere/index.html` și denumirile din `PLANS` în `functions/api/inscriere.js` (asta apare în Sheet și în emailuri).
+- **Întrebări frecvente:** secțiunea `id="intrebari"` din `cursuri/index.html` (fiecare `<details>` e o întrebare) și blocul `FAQPage` din `<head>`, pentru Google. Răspunsurile marcate `<!-- DE CONFIRMAT de academie -->` au fost scrise de noi și trebuie verificate.
 - **Instrumente din formular:** `inscriere/index.html` și `INSTRUMENTS` în `functions/api/inscriere.js` (valorile `value="..."` trebuie să fie aceleași în ambele).
 - **Profesori:** secțiunea „Profesorii noștri” din `cursuri/index.html`. Poza nouă merge în `assets/img/profesori/`.
 - **Galerie:** în `despre/index.html` (toate pozele) și `index.html` (primele 8). Fiecare poză are două variante: `galerie/mic/nume.jpg` (miniatura, ~800 px) și `galerie/nume.jpg` (cea mare, ~1400 px, se deschide la click).
