@@ -236,6 +236,25 @@ p:last-child { margin-bottom: 0; }
   .split__media { margin: 0 0 3rem 12%; }
 }
 
+/* Banda cu instrumente */
+.instruments-strip { border-block: 1px solid var(--line); background: var(--bg); }
+.instruments-strip ul {
+  list-style: none; margin: 0 auto; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.instruments-strip li {
+  padding: 1.6rem 1rem; text-align: center;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 500; letter-spacing: .01em;
+}
+.instruments-strip li + li { border-left: 1px solid var(--line); }
+.instruments-strip li span { display: block; font-size: .72rem; font-weight: 400; letter-spacing: .2em; color: var(--accent); margin-bottom: .2rem; }
+@media (max-width: 560px) {
+  .instruments-strip ul { grid-template-columns: repeat(2, 1fr); }
+  .instruments-strip li:nth-child(3) { border-left: 0; }
+  .instruments-strip li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+
 /* Carduri cursuri */
 .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 .course-card {
@@ -617,18 +636,6 @@ body::after {
   @keyframes parallax { to { transform: translateY(18%); } }
 }
 
-/* Banda care curge cu instrumentele */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--bg); padding: 1.5rem 0; }
-.marquee__track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-.marquee__group { display: flex; align-items: center; flex: none; }
-.marquee span {
-  font-size: clamp(2rem, 5.5vw, 4.2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1; padding: 0 clamp(1.2rem, 3vw, 2.4rem);
-}
-.marquee span.o { color: transparent; -webkit-text-stroke: 1.5px rgba(246,240,235,.55); }
-.marquee b { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
 /* Galeria orizontală de pe Acasă */
 .strip { margin-top: .5rem; }
 .strip__track {
@@ -723,6 +730,6 @@ mark.todo { background: rgba(255,107,74,.18); color: #ffb39f; padding: .1em .35e
 .page-hero--short { padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 5.5rem)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee__track, .eq i, .hero__bg img, .intro { animation: none !important; }
+  .eq i, .hero__bg img, .intro { animation: none !important; }
   .split__media.reveal img, .teacher.reveal .teacher__img { clip-path: none; }
 }
