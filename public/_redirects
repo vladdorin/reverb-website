@@ -1,0 +1,14 @@
+# Adresele vechi de pe WordPress duc la paginile noi (301 = mutat permanent, păstrează SEO-ul)
+/about          /despre/    301
+/about/         /despre/    301
+/portfolio      /cursuri/   301
+/portfolio/     /cursuri/   301
+/hello-world    /           301
+/hello-world/   /           301
+/home           /           301
+/home/          /           301
+/wp-admin       /           301
+/wp-admin/*     /           301
+/wp-login.php   /           301
+/feed           /           301
+/feed/          /           301

@@ -1,0 +1,11 @@
+# Antete de securitate pentru toate paginile (la fel ca pe site-ul Momentum)
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Pozele, CSS-ul și JS-ul se țin în cache o săptămână
+/assets/*
+  Cache-Control: public, max-age=604800
