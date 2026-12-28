@@ -1,4 +1,4 @@
-// Reverb Music Academy — meniu mobil, header la scroll, animații, galerie foto
+// Reverb Music Academy - meniu mobil, header la scroll, animații, galerie foto
 (function () {
   document.documentElement.classList.remove('no-js');
 

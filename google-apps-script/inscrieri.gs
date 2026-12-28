@@ -1,5 +1,5 @@
 /**
- * Reverb Music Academy — înscrieri de pe site
+ * Reverb Music Academy - înscrieri de pe site
  *
  * Primește înscrierile de la site (funcția Cloudflare /api/inscriere), le adaugă în foaia „Înscrieri”
  * și trimite două emailuri: unul către academie, unul de confirmare către cel care s-a înscris.

@@ -1,5 +1,5 @@
 /* =========================================================
-   Reverb Music Academy — stiluri comune
+   Reverb Music Academy - stiluri comune
    ========================================================= */
 
 :root {
@@ -176,7 +176,6 @@ p:last-child { margin-bottom: 0; }
   font-size: .78rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
   color: var(--accent); margin-bottom: 1.4rem;
 }
-.eyebrow::before { content: ""; width: 28px; height: 1.5px; background: currentColor; }
 .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.8rem); line-height: 1.04; letter-spacing: -0.025em; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero__lead { font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: rgba(255,255,255,.82); margin: 1.5rem 0 2.3rem; max-width: 34em; }
@@ -447,7 +446,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
   font-size: 1.15rem; font-weight: 600; margin-bottom: 1.1rem; padding: 0;
   display: flex; align-items: center; gap: .6rem; width: 100%;
 }
-.form legend::after { content: ""; flex: 1; height: 1px; background: rgba(27,22,20,.1); }
 .form [aria-hidden="true"]:not(svg):not(.hp) { color: var(--accent); }
 
 .field { display: grid; gap: .4rem; margin-bottom: 1.1rem; }

@@ -1,4 +1,4 @@
-// POST /api/inscriere — primește formularul de pe /inscriere/ și îl trimite la Google Apps Script,
+// POST /api/inscriere - primește formularul de pe /inscriere/ și îl trimite la Google Apps Script,
 // care adaugă un rând în Google Sheet și trimite emailurile (academiei + confirmare celui înscris).
 //
 // Variabile în Cloudflare Pages (Settings → Variables and Secrets):
@@ -23,7 +23,7 @@ const INSTRUMENTS = {
 const PLANS = {
   individual: 'Individual (4 × 50 min, 480 RON/lună)',
   junior: 'Junior (4 × 30 min, 360 RON/lună)',
-  grup: 'Grup 2–3 pers. (4 × 50 min, 360 RON/lună/pers.)',
+  grup: 'Grup 2-3 pers. (4 × 50 min, 360 RON/lună/pers.)',
 };
 
 const text = (v, max) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
