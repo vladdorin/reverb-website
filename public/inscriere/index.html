@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ro" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Înscriere · Reverb Music Academy</title>
+  <meta name="description" content="Înscrie-te la cursurile Reverb Music Academy din Alba Iulia: canto, chitară, pian sau tobe. Completează formularul și te contactăm noi.">
+  <link rel="canonical" href="https://reverbacademy.ro/inscriere/">
+  <meta name="theme-color" content="#0e0c0b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:site_name" content="Reverb Music Academy">
+  <meta property="og:title" content="Înscriere · Reverb Music Academy">
+  <meta property="og:description" content="Înscrie-te la cursurile Reverb Music Academy din Alba Iulia: canto, chitară, pian sau tobe. Completează formularul și te contactăm noi.">
+  <meta property="og:url" content="https://reverbacademy.ro/inscriere/">
+  <meta property="og:image" content="https://reverbacademy.ro/assets/img/hero.jpg">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#continut">Sari la conținut</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Reverb Music Academy, pagina principală">
+      <img src="/assets/img/logo.png" alt="Reverb Music Academy" width="600" height="586">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="meniu" aria-label="Deschide meniul"><span></span></button>
+    <nav class="nav" id="meniu" aria-label="Meniu principal">
+      <ul>
+        <li><a href="/">Acasă</a></li>
+        <li><a href="/despre/">Despre noi</a></li>
+        <li><a href="/cursuri/">Cursuri</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a class="btn btn--accent" href="/inscriere/">Înscrie-te</a>
+    </nav>
+  </div>
+</header>
+
+<main id="continut">
+<section class="page-hero page-hero--short">
+  <div class="page-hero__bg"><img src="/assets/img/hero.jpg" alt="" width="1800" height="1800" loading="eager" decoding="async"></div>
+  <div class="wrap">
+    <p class="eyebrow">Înscriere</p>
+    <h1>Înscrie-te la Reverb</h1>
+    <p>Completează formularul de mai jos și te contactăm noi pentru a stabili programul și profesorul potrivit.</p>
+  </div>
+</section>
+
+<section class="section section--light signup">
+  <div class="wrap signup__grid">
+    <form class="form" id="form-inscriere" action="/api/inscriere" method="post" novalidate>
+      <div class="form__body">
+        <fieldset>
+          <legend>Elevul</legend>
+          <div class="field">
+            <label for="elev">Numele și prenumele elevului <span aria-hidden="true">*</span></label>
+            <input id="elev" name="elev" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field field--small">
+            <label for="varsta">Vârsta <span aria-hidden="true">*</span></label>
+            <input id="varsta" name="varsta" type="number" inputmode="numeric" min="3" max="99" required>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Date de contact</legend>
+          <div class="field" data-parinte>
+            <label for="parinte">Numele și prenumele părintelui <span class="req-minor" aria-hidden="true">*</span></label>
+            <input id="parinte" name="parinte" type="text" maxlength="120" aria-describedby="parinte-ajutor">
+            <small id="parinte-ajutor">Obligatoriu pentru elevii sub 18 ani.</small>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="telefon">Număr de telefon <span aria-hidden="true">*</span></label>
+              <input id="telefon" name="telefon" type="tel" autocomplete="tel" required maxlength="20" aria-describedby="telefon-ajutor">
+              <small id="telefon-ajutor">Al părintelui. Dacă ești major, numărul tău.</small>
+            </div>
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Doresc să studiez <span aria-hidden="true">*</span></legend>
+          <div class="choices choices--instruments">
+          <label class="choice">
+            <input type="radio" name="instrument" value="canto" required>
+            <span class="choice__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><span>Canto muzică ușoară</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="instrument" value="tobe" required>
+            <span class="choice__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8"/><path d="m22 2-8 8"/><ellipse cx="12" cy="9" rx="10" ry="5"/><path d="M7 13.4v7.9"/><path d="M12 14v8"/><path d="M17 13.4v7.9"/><path d="M2 9v8a10 5 0 0 0 20 0V9"/></svg><span>Tobe</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="instrument" value="chitara-clasica" required>
+            <span class="choice__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><path d="m6 16 2 2"/><path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z"/><circle cx="11.5" cy="12.5" r=".5" fill="currentColor"/></svg><span>Chitară clasică</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="instrument" value="chitara-electrica" required>
+            <span class="choice__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><path d="m6 16 2 2"/><path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z"/><circle cx="11.5" cy="12.5" r=".5" fill="currentColor"/></svg><span>Chitară electrică</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="instrument" value="chitara-acustica" required>
+            <span class="choice__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><path d="m6 16 2 2"/><path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z"/><circle cx="11.5" cy="12.5" r=".5" fill="currentColor"/></svg><span>Chitară acustică</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="instrument" value="pian" required>
+            <span class="choice__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 8c-1.4 0-2.6-.8-3.2-2A6.87 6.87 0 0 0 2 9v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8.5C22 9.6 20.4 8 18.5 8"/><path d="M2 14h20"/><path d="M6 14v4"/><path d="M10 14v4"/><path d="M14 14v4"/><path d="M18 14v4"/></svg><span>Pian</span></span>
+          </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Abonament <span aria-hidden="true">*</span></legend>
+          <div class="choices choices--plans">
+          <label class="choice choice--plan">
+            <input type="radio" name="abonament" value="individual" required>
+            <span class="choice__box">
+              <span class="choice__title">Individual</span>
+              <span class="choice__price"><strong>480</strong> RON / lună</span>
+              <span class="choice__meta">4 ședințe individuale × 50 min</span>
+              <span class="choice__meta">120 RON / ședință</span>
+            </span>
+          </label>
+          <label class="choice choice--plan">
+            <input type="radio" name="abonament" value="junior" required>
+            <span class="choice__box">
+              <span class="choice__title">Junior</span>
+              <span class="choice__price"><strong>360</strong> RON / lună</span>
+              <span class="choice__meta">4 ședințe individuale × 30 min</span>
+              <span class="choice__meta">90 RON / ședință</span>
+            </span>
+          </label>
+          <label class="choice choice--plan">
+            <input type="radio" name="abonament" value="grup" required>
+            <span class="choice__box">
+              <span class="choice__title">Grup</span>
+              <span class="choice__price"><strong>360</strong> RON / lună</span>
+              <span class="choice__meta">4 ședințe × 50 min, grupe de 2–3 persoane</span>
+              <span class="choice__meta">90 RON / ședință / persoană</span>
+            </span>
+          </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="sr-only">Alte detalii</legend>
+          <div class="field">
+            <label for="observatii">Observații <span class="optional">(opțional)</span></label>
+            <textarea id="observatii" name="observatii" rows="3" maxlength="1000" placeholder="Ex.: experiența de până acum, zilele în care poți veni"></textarea>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="acord" value="da" required>
+            <span>Sunt de acord ca Reverb Music Academy să folosească datele de mai sus pentru înscriere și pentru a mă contacta, conform Regulamentului (UE) 2016/679 (GDPR). <span aria-hidden="true">*</span></span>
+          </label>
+          <p class="form__note">Datele sunt folosite doar pentru înscriere și nu sunt transmise altor persoane. Poți cere oricând ștergerea lor la <a href="mailto:reverbmusicacademy@gmail.com">reverbmusicacademy@gmail.com</a>.</p>
+        </fieldset>
+
+        <!-- Capcană pentru boți: câmp invizibil pentru oameni -->
+        <div class="hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <input type="hidden" name="t" value="">
+        <div class="turnstile" data-sitekey=""></div>
+
+        <div class="form__error" role="alert" hidden></div>
+        <button class="btn btn--accent form__submit" type="submit">Trimite înscrierea <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+      </div>
+
+      <div class="form__success" hidden tabindex="-1">
+        <div class="form__success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Mulțumim, am primit înscrierea!</h2>
+        <p>Te contactăm în curând la numărul de telefon lăsat, ca să stabilim programul. Ți-am trimis și un email de confirmare.</p>
+        <a class="btn btn--dark" href="/">Înapoi la pagina principală</a>
+      </div>
+    </form>
+
+    <aside class="signup__aside">
+      <div class="aside-card">
+        <h2>Ce urmează?</h2>
+        <ol class="steps">
+          <li><strong>Trimiți formularul</strong><span>Durează cam un minut.</span></li>
+          <li><strong>Te sunăm noi</strong><span>Stabilim împreună profesorul și programul.</span></li>
+          <li><strong>Începem!</strong><span>Prima ședință la noi, pe Str. Mușețelului nr. 16.</span></li>
+        </ol>
+      </div>
+      <div class="aside-card">
+        <h2>Ai întrebări?</h2>
+        <ul class="aside-contact">
+          <li><a href="tel:+40742854994"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0742 854 994</span></a></li>
+          <li><a href="mailto:reverbmusicacademy@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>reverbmusicacademy@gmail.com</span></a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/img/logo.png" alt="Reverb Music Academy" width="600" height="586" loading="lazy">
+        <p>Cursuri de canto, chitară, pian și tobe pentru copii, adolescenți și adulți, în Alba Iulia.</p>
+      </div>
+      <div>
+        <h4>Pagini</h4>
+        <ul>
+          <li><a href="/">Acasă</a></li>
+          <li><a href="/despre/">Despre noi</a></li>
+          <li><a href="/cursuri/">Cursuri</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Str. Mușețelului nr. 16, Alba Iulia</li>
+          <li><a href="tel:+40742854994">0742 854 994</a></li>
+          <li><a href="mailto:reverbmusicacademy@gmail.com">reverbmusicacademy@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Urmărește-ne</h4>
+        <div class="social">
+        <a href="https://www.instagram.com/reverb.academy/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=100063526120619" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Reverb Academy. Toate drepturile rezervate.</span>
+      <a href="/inscriere/">Formular de înscriere</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=1" defer></script>
+<script src="/assets/js/inscriere.js?v=1" defer></script>
+</body>
+</html>
